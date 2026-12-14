@@ -254,176 +254,32 @@
     </div>
   </footer>
 
-  <!-- 서랍장 백드롭 -->
-  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9990] hidden transition-opacity duration-300"></div>
-
-  <!-- 서랍장 패널 -->
   <aside id="drawer-panel" class="fixed top-0 right-0 h-full w-full sm:w-[680px] md:w-[740px] max-w-[100vw] drawer-bg z-[9999] drawer-shadow flex flex-col text-title text-left is-closed transition-transform duration-500 ease-out">
     
     <button id="drawer-index-tab" 
             onclick="toggleDrawer(true)"
-            title="AI 원고 검수 및 빠른 견적 서랍장 열기" 
-            class="absolute -left-10 top-1/2 -translate-y-1/2 bg-[#7A5734] hover:bg-[#C49A6C] text-white px-3 py-5 rounded-l-2xl shadow-2xl border-l-2 border-t-2 border-b-2 border-white/30 flex flex-col items-center gap-2.5 cursor-grab active:cursor-grabbing transition-colors duration-200 group z-30 select-none">
-      <span class="text-xs font-black [writing-mode:vertical-rl] tracking-widest text-slate-100 group-hover:text-white py-2 pointer-events-none">끌어당겨보세요</span>
+            title="견적 요청" 
+            class="absolute -left-10 top-1/2 -translate-y-1/2 bg-[#7A5734] hover:bg-[#C49A6C] text-white px-3 py-5 rounded-l-2xl shadow-2xl border-l-2 border-t-2 border-b-2 border-white/30 flex flex-col items-center gap-2.5 cursor-pointer transition-colors duration-200 group z-30 select-none">
+      <span class="text-xs font-black [writing-mode:vertical-rl] tracking-widest text-slate-100 group-hover:text-white py-2 pointer-events-none">견적 요청</span>
     </button>
-    
-    <div class="px-8 py-5 flex justify-between items-center shrink-0 top-header-bg text-white z-20 shadow-md">
-      <div class="flex items-center gap-3">
-        <h2 class="text-lg sm:text-xl md:text-2xl font-black text-white tracking-tight text-left">작성 중인 원고를 첨부하거나 문의사항을 남겨주세요</h2>
-      </div>
-      <button type="button" onclick="toggleDrawer(false)" class="px-3 py-1.5 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer shrink-0 ml-4 text-xs font-semibold flex items-center gap-1.5 border border-white/20">
-        <span>닫기</span><i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-    </div>
-
-    <div id="drawer-scroll-area" class="flex-1 overflow-y-auto px-8 py-6 space-y-8 pb-[200px] text-left scroll-smooth">
-      <div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 px-5 py-3 rounded-2xl text-left">
-        <p class="text-sm text-slate-600 font-medium flex items-center gap-2 text-left">
-          <i data-lucide="shield-check" class="w-4 h-4 text-slate-500 shrink-0"></i><span>첨부된 원고는 견적 안내 후 안전하게 파기됩니다</span>
-        </p>
-        <span class="text-xs font-mono font-semibold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200 shrink-0">100% 파기 보장</span>
-      </div>
-
-      <!-- STEP 01 : 원고 첨부 -->
-      <div class="space-y-3 text-left">
-        <div class="flex justify-between items-baseline">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono font-bold text-white tracking-wider bg-slate-900 px-2.5 py-0.5 rounded-md text-[11px]">STEP 01</span>
-            <label class="text-lg font-black text-title tracking-tight">원고 파일 첨부 <span class="text-muted font-normal text-base">(선택)</span></label>
-          </div>
-          <span class="text-xs sm:text-sm text-slate-400 font-normal text-xs">※ 파일이 준비되지 않으셨다면 STEP 02에 바로 작성해 주셔도 됩니다</span>
-        </div>
-        
-        <div id="file-dropzone" 
-             onmouseenter="wakeUpBackend()" 
-             onclick="document.getElementById('file-input').click()" 
-             ondragover="handleDragOver(event)" 
-             ondragleave="handleDragLeave(event)" 
-             ondrop="handleFileDrop(event)" 
-             class="w-full bg-white border-2 border-dashed border-slate-300 hover:brand-key-border p-7 rounded-2xl text-center cursor-pointer transition-all shadow-xs hover:shadow-md group">
-          <input type="file" id="file-input" class="hidden" accept=".hwp,.hwpx,.pdf,.doc,.docx,.ppt,.pptx,.ai,.psd,.zip,.rar" multiple onchange="handleFileSelect(event)" />
-          <div id="drop-icon-container" class="w-12 h-12 rounded-full bg-slate-100 group-hover:bg-blue-50 flex items-center justify-center mx-auto mb-2.5 transition-colors">
-            <i data-lucide="upload-cloud" id="drop-icon" class="w-6 h-6 text-slate-500 group-hover:brand-key-text transition-colors"></i>
-          </div>
-          <div id="drop-title" class="text-base sm:text-lg font-semibold text-slate-800 block mb-1">여기에 원고 파일을 놓으세요</div>
-          <span id="drop-sub" class="text-xs sm:text-sm text-slate-400 font-normal block">PDF(1초 정밀실측), HWP, PPT, Word, AI 등 모든 포맷 지원</span>
-        </div>
-      </div>
-
-      <!-- AI 분석 상태 모듈 -->
-      <div id="ai-response-module" class="py-2 space-y-4 transition-all text-left">
-        <div class="flex items-center justify-between text-left">
-          <div class="flex items-center gap-3 text-left">
-            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center jarvis-mystic-glow"><canvas id="mysticJarvisCanvas" class="w-16 h-16 aspect-square object-contain"></canvas></div>
-            <div class="text-left flex-1 min-w-0">
-              <span id="ai-status-text" class="text-lg sm:text-xl font-black text-slate-900 tracking-tight block truncate text-left">청년인쇄사 AI 실시간 원고 분석</span>
-              <div id="ai-diagnostic-signal" class="mt-1 text-left hidden"><span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 badge-blink">진단완료</span></div>
-              <p id="ai-sub-text" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5 text-left">원고를 남겨주시면 정밀 서식 분석을 시작합니다</p>
-            </div>
-          </div>
-          <span id="ai-percent-badge" class="text-base sm:text-lg font-mono font-black text-slate-400 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200 shrink-0">0%</span>
-        </div>
-        <div class="space-y-3 pt-1 pl-1 text-left">
-          <div class="w-full bg-slate-200 h-[2px] relative overflow-hidden"><div id="ai-progress-fill" class="bg-slate-900 h-full w-0 transition-all duration-500 ease-out"></div></div>
-          <div id="ai-step-boxes-wrapper" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-sm font-semibold pt-1">
-            <div id="ai-step-box-1" class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-400 transition-all"><i data-lucide="circle-dashed" id="step-icon-1" class="w-4 h-4 shrink-0"></i><span id="step-text-1">01. 문서 포맷 및 치수 실측</span></div>
-            <div id="ai-step-box-2" class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-400 transition-all"><i data-lucide="circle-dashed" id="step-icon-2" class="w-4 h-4 shrink-0"></i><span id="step-text-2">02. 인쇄 최적화 규격 판별</span></div>
-            <div id="ai-step-box-3" class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-400 transition-all"><i data-lucide="circle-dashed" id="step-icon-3" class="w-4 h-4 shrink-0"></i><span id="step-text-3">03. 맞춤 제작 가이드 생성</span></div>
-          </div>
-        </div>
-
-        <div id="ai-report-dual-container" class="hidden space-y-4 pt-2 text-left">
-          <div class="p-5 rounded-2xl bg-slate-100 border border-slate-300 space-y-3 text-left">
-            <div class="flex items-center justify-between border-b border-slate-300 pb-2 text-left">
-              <span class="text-xs font-mono font-bold text-slate-700 tracking-wider">[청년인쇄사 AI 원고 확인 및 요약]</span>
-              <span class="text-xs font-mono font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">청년인쇄사 맞춤 제안</span>
-            </div>
-            <div class="report-summary-box text-slate-800 space-y-2.5 text-left">
-              <p id="rpt-summary-title" class="font-bold text-lg text-slate-900 leading-snug text-left">[청년인쇄사 AI 원고 확인 완료]</p>
-              <div id="rpt-summary-body" class="text-slate-700 leading-relaxed font-normal pt-1 space-y-1.5 text-left"></div>
-            </div>
-          </div>
-          <div class="terminal-box rounded-2xl overflow-hidden text-left">
-            <div class="terminal-header px-4 py-2.5 flex items-center justify-between text-slate-300">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
-                <span class="text-xs font-mono font-bold text-slate-400 ml-2">YBPRINT_AI_ENGINE_TERMINAL_v3.7</span>
-              </div>
-              <span class="text-xs font-mono text-slate-300 font-semibold">[ REAL-TIME PARSING REPORT ]</span>
-            </div>
-            <div id="terminal-console-body" class="p-4 overflow-x-auto whitespace-pre-wrap font-mono text-white leading-relaxed text-left"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- STEP 02 : 문의내용 -->
-      <div class="space-y-3 text-left scroll-mt-6" id="inquiry-step-section">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-mono font-bold text-white tracking-wider bg-slate-900 px-2.5 py-0.5 rounded-md text-[11px]">STEP 02</span>
-          <label class="text-lg font-black text-title tracking-tight">문의내용</label>
-        </div>
-        <textarea id="text-inquiry" oninput="handleTextInput(this)" rows="3" placeholder="예) 회의용 보고서 스프링제본 50부 오늘까지 제작 가능한가요?" class="w-full bg-white border border-slate-300 rounded-2xl p-4 text-base text-title placeholder-[#9EA7B3] focus:outline-none focus:bg-white focus:border-blue-500 transition-all leading-relaxed shadow-xs text-left"></textarea>
-        <div id="ai-inquiry-live-card-container"></div>
-      </div>
-
-      <!-- STEP 03 : 연락처 -->
-      <div id="contact-step-section" class="space-y-4 pt-2 text-left scroll-mt-6">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-mono font-bold text-white tracking-wider bg-slate-900 px-2.5 py-0.5 rounded-md text-[11px]">STEP 03</span>
-          <label class="text-lg font-black text-title tracking-tight">연락처 <span class="text-red-500">*</span></label>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-          <div class="space-y-1.5 relative text-left">
-            <label class="text-sm font-bold text-slate-700 flex justify-between items-center">
-              <span>회사명 / 이름 <span class="text-red-500">*</span></span>
-              <span id="org-status-icon" class="text-xs font-bold text-slate-400"></span>
-            </label>
-            <input type="text" id="client-org" name="inquiry_org_contact" autocomplete="off" oninput="validateForm()" onblur="validateForm(true)" placeholder="예: (주)청년기획 홍길동" class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-4 text-base font-medium text-title placeholder-[#9EA7B3] focus:outline-none focus:bg-white focus:brand-key-border transition-all shadow-xs" />
-            <p id="org-error-msg" class="text-xs font-semibold text-rose-500 flex items-center gap-1 hidden mt-1"><i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i><span id="org-error-text">회사명 및 이름을 최소 2자 이상 입력해 주세요.</span></p>
-          </div>
-          <div class="space-y-1.5 relative text-left">
-            <label class="text-sm font-bold text-slate-700 flex justify-between items-center">
-              <span>연락처 또는 이메일 <span class="text-red-500">*</span></span>
-              <span id="phone-status-icon" class="text-xs font-bold text-slate-400"></span>
-            </label>
-            <input type="text" id="client-phone" name="inquiry_phone_contact" autocomplete="off" oninput="handlePhoneOrEmailInput(this)" onblur="validateForm(true)" placeholder="예: 01012345678 또는 admin@ybprint.co.kr" class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-4 text-base font-medium text-title placeholder-[#9EA7B3] focus:outline-none focus:bg-white focus:brand-key-border transition-all shadow-xs" />
-            <p id="phone-error-msg" class="text-xs font-semibold text-rose-500 flex items-center gap-1 hidden mt-1"><i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i><span id="phone-error-text">이메일 형식이 올바르지 않습니다.</span></p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 하단 단일 CTA 버튼 -->
-    <div class="px-6 py-5 border-t border-[#5E3F21] brand-key-bg shrink-0 absolute bottom-0 left-0 right-0 z-30 shadow-[0_-12px_35px_rgba(37,99,235,0.35)] flex items-center justify-center text-center h-[90px]">
-      <button id="cta-button" disabled onclick="handleCtaClick()" class="w-full py-4 rounded-2xl bg-white/40 text-white/80 font-bold text-lg transition-all flex items-center justify-center gap-2 cursor-not-allowed shadow-md">
-        <span id="cta-btn-text">원고 첨부 또는 문의내용을 입력해 주세요 ➔</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- 관리자 인증 모달 -->
-  <div id="adminCommandModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm transition-opacity p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-neutral-900 border border-neutral-800 p-6 shadow-2xl text-neutral-100">
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 text-[11px] font-mono font-semibold bg-neutral-800 border border-neutral-700 text-neutral-300 rounded">ADMIN</span>
-          <h3 class="text-sm font-bold text-white tracking-tight">관리자 커맨드 모드</h3>
-        </div>
-        <button type="button" onclick="toggleAdminModal(false)" class="text-neutral-500 hover:text-neutral-300 text-xs">✕</button>
-      </div>
-      <div class="mt-4">
-        <label class="block text-xs font-medium text-neutral-400 mb-2">마스터 인증 비밀번호</label>
-        <input type="password" id="adminCommandInput" autocomplete="new-password" placeholder="••••" maxlength="20"
-          class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-center text-lg tracking-widest text-white font-mono focus:outline-none focus:border-neutral-400 transition" />
-      </div>
-      <div class="mt-5 flex gap-2">
-        <button type="button" onclick="toggleAdminModal(false)" class="flex-1 py-2.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-xs font-semibold rounded-xl transition">닫기</button>
-        <button type="button" onclick="submitAdminAuth()" class="flex-1 py-2.5 bg-white hover:bg-neutral-200 text-neutral-950 text-xs font-bold rounded-xl transition">진입하기</button>
-      </div>
-    </div>
-  </div>
+</aside>
+<style>
+#quote-maintenance{margin:auto;width:min(90vw,448px);padding:clamp(22px,5vw,34px);border:0;border-radius:20px;background:white;color:#202020;text-align:left;box-shadow:0 12px 60px #0003;word-break:keep-all}
+#quote-maintenance::backdrop{background:#12121299;backdrop-filter:blur(4px)}
+#quote-maintenance h2{font-weight:800;font-size:1.27rem;letter-spacing:-.04em}
+#quote-maintenance p{margin-top:16px;font-size:15px;line-height:1.7;color:#484848}
+#quote-maintenance footer{display:flex;gap:10px;margin-top:24px;background:transparent;padding:0}
+#quote-maintenance .btn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:13px 8px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+#quote-maintenance button{background:#eee;color:#222}
+</style>
+<dialog onmouseenter="wakeUpBackend()" id="quote-maintenance" aria-labelledby="notice-title" aria-describedby="notice-message">
+<h2 id="notice-title">온라인 견적 서비스 점검 안내</h2>
+<div id="notice-message">
+<p>보다 안정적인 서비스 제공을 위해 온라인 견적 시스템을 점검하고 있습니다.</p>
+<p>점검 기간 중에는 전화로 문의해 주시면 제작 상담 및 견적 안내를 도와드리겠습니다.</p>
+</div>
+<footer><a class="btn btn-primary" href="tel:044-862-4803">전화 문의</a><button class="btn" type="button" onclick="toggleDrawer(false)" autofocus>닫기</button></footer>
+</dialog>
 
   <!-- 카카오톡 1:1 상담 플로팅 버튼 -->
   <a href="https://pf.kakao.com/_xoJrzG" target="_blank" rel="noopener noreferrer" class="kakao-floating-btn" title="카카오톡 1:1 상담">
@@ -548,6 +404,6 @@
   </script>
 
   <!-- 분리된 전용 스크립트 연결 -->
-  <script src="drawer.js" defer></script>
+  <script src="drawer.js?v=003final" defer></script>
 </body>
 </html>
